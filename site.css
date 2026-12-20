@@ -103,7 +103,7 @@ figure.d figcaption span { color: var(--muted); }
 .end { background: var(--ink); color: #c9c9d3; font-size: 0.95rem; padding: 26px 0; }
 
 @media (max-width: 920px) {
-  .row { grid-template-columns: 1fr; gap: 20px; padding: 44px 0; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 44px 0; }
   .row > header h2, .row > header p { position: static; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts div:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
