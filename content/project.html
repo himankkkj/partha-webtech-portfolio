@@ -1,0 +1,153 @@
+<section class="head">
+  <div class="shell">
+    <p class="kicker">Team project</p>
+    <h1>CampusCare</h1>
+    <p class="intro">A web application where students report broken things around campus, admins route them to the right department, and everyone can watch them get fixed. Our team designed it, built it, tested it and put it online.</p>
+    <div class="go-row">
+      <a class="go" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">Visit CampusCare</a>
+      <a class="go ghost" href="software-engineering.html">How we designed it</a>
+    </div>
+    <div class="facts">
+      <div><b>Full stack</b><span>React, Express, PostgreSQL</span></div>
+      <div><b>3 roles</b><span>Student, admin, public</span></div>
+      <div><b>Live</b><span>Deployed on the web</span></div>
+      <div><b>400+</b><span>Automated tests</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="shell rows">
+  <section class="row">
+    <header><h2>The team</h2></header>
+    <div class="body">
+      <p>CampusCare was built as a group project for the Web Technologies course.</p>
+      <table class="t">
+        <tbody>
+          <tr><th scope="row">Partha N Avatade</th><td>01FE25BCS334</td></tr>
+          <tr><th scope="row">Himank Joshi</th><td>01FE25BCS385</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Why we built it</h2></header>
+    <div class="body">
+      <p class="big">Every campus has small problems that never get fixed: a tap that keeps dripping, a projector that flickers, a corridor light that has been out for weeks.</p>
+      <p>Usually someone mentions it to someone else and that is the end of it. There is no record, no owner and no way to check progress. When we looked at this as a team, we saw three gaps:</p>
+      <ul class="dash">
+        <li><b>Nowhere to report:</b> complaints are spread across conversations and messages.</li>
+        <li><b>Nobody visibly responsible:</b> it is unclear which department should act.</li>
+        <li><b>No follow-up:</b> the person who reported it never finds out what happened.</li>
+      </ul>
+      <p>CampusCare closes all three gaps with one shared, trackable list of issues.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Who uses it</h2></header>
+    <div class="body">
+      <table class="t">
+        <thead><tr><th scope="col">User</th><th scope="col">What they can do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Student</th><td>Sign in with a college Google account, report issues with a photo, upvote with "Me too", comment, follow their own reports, confirm a fix or reopen it.</td></tr>
+          <tr><th scope="row">Admin</th><td>Work through a priority queue, assign departments, update status, merge duplicates, moderate posts and manage campus locations and categories.</td></tr>
+          <tr><th scope="row">Public viewer</th><td>Open the campus dashboard without signing in to see open, overdue and fixed counts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Life of a report</h2><p>One issue, from spotting it to closing it.</p></header>
+    <div class="body">
+      <ol class="flow">
+        <li><div><b>Spotted</b>A student sees a leaking tap in the CSE block and opens CampusCare on their phone.</div></li>
+        <li><div><b>Checked for duplicates</b>After choosing the building, spot and category, the app lists similar open issues. If it is already reported, one tap on "Me too" adds their vote instead.</div></li>
+        <li><div><b>Posted</b>The student adds a title, details and a photo. The issue gets a code such as CC-0042 and starts as Open.</div></li>
+        <li><div><b>Routed</b>An admin picks it from the priority queue and assigns it to the plumbing department.</div></li>
+        <li><div><b>Worked on</b>The status moves to In progress, and the student is notified at each change.</div></li>
+        <li><div><b>Fixed and confirmed</b>The admin marks it Fixed. The student confirms and it closes, or reopens it if the tap still leaks.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Features</h2></header>
+    <div class="body">
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Why it matters</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">College-only sign-in</th><td>Only <code>@kletech.ac.in</code> Google accounts can join, so every report comes from the campus.</td></tr>
+            <tr><th scope="row">Duplicate check</th><td>Shows similar issues before posting, which keeps the list clean.</td></tr>
+            <tr><th scope="row">"Me too" upvotes</th><td>Shows how many people a problem affects.</td></tr>
+            <tr><th scope="row">Priority queue</th><td>Ranks open issues by upvotes, age and category severity for admins.</td></tr>
+            <tr><th scope="row">Status timeline</th><td>Records every change, so anyone can see what happened and when.</td></tr>
+            <tr><th scope="row">Overdue flag</th><td>Marks issues open for 14 days or more.</td></tr>
+            <tr><th scope="row">Reporter confirmation</th><td>The person who reported it decides whether it is really fixed.</td></tr>
+            <tr><th scope="row">Moderation</th><td>Flags, strikes and automatic bans keep the board free of spam.</td></tr>
+            <tr><th scope="row">Public dashboard</th><td>Lets anyone see how well campus problems are being handled.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Built with</h2></header>
+    <div class="body">
+      <table class="t">
+        <tbody>
+          <tr><th scope="row">Interface</th><td>React with Vite and Tailwind CSS</td></tr>
+          <tr><th scope="row">Server</th><td>Node.js and Express, a REST API with Zod validation</td></tr>
+          <tr><th scope="row">Data</th><td>PostgreSQL hosted on Supabase</td></tr>
+          <tr><th scope="row">Sign-in</th><td>Google through Supabase Auth, with JSON Web Tokens</td></tr>
+          <tr><th scope="row">Photos</th><td>Supabase Storage, compressed to WebP in the browser</td></tr>
+          <tr><th scope="row">Tests</th><td>Node test runner and Vitest</td></tr>
+          <tr><th scope="row">Hosting</th><td>Cloudflare Workers for the interface, Render for the API</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Architecture</h2><p>The full set of six diagrams is on the <a href="software-engineering.html">Software Engineering</a> page.</p></header>
+    <div class="body">
+      <p>The application is split into three layers that talk to each other over well-defined connections:</p>
+      <ul class="dash">
+        <li>the <b>browser app</b> calls the API over HTTPS, sending a token with each request,</li>
+        <li>the <b>API</b> runs SQL queries against the database,</li>
+        <li>and <b>photos</b> travel straight from the browser to cloud storage.</li>
+      </ul>
+      <figure class="d">
+        <a href="assets/diagrams/block-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/block-diagram.png" alt="Block diagram of CampusCare: users, React frontend, Express API and the Supabase database, auth and storage." loading="lazy"></a>
+        <figcaption><b>Block diagram</b><span>Click to enlarge</span></figcaption>
+      </figure>
+      <h3>Data model</h3>
+      <p>Issues are the centre of the data. Each one links to the user who reported it, a category, a spot inside a building and, once assigned, a department. Around it sit photos, comments, upvotes and the status history.</p>
+      <figure class="d">
+        <a href="assets/diagrams/er-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/er-diagram.png" alt="ER diagram of CampusCare in Chen notation." loading="lazy"></a>
+        <figcaption><b>ER diagram</b><span>Click to enlarge</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>See it live</h2></header>
+    <div class="body">
+      <figure class="d">
+        <a href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener"><img src="assets/campuscare-preview.jpg" alt="CampusCare sign-in screen beside a sample campus board." loading="lazy"></a>
+        <figcaption><b>CampusCare sign-in screen</b><span>Needs a KLE Tech Google account</span></figcaption>
+      </figure>
+      <div class="go-row"><a class="go" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">Open campuscare-frontend.jhimank49.workers.dev</a></div>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>What the project gave me</h2></header>
+    <div class="body">
+      <div class="note"><b>Working as a team on a real product</b>CampusCare showed me how frontend, backend, database and hosting fit together in one application, and how much smoother a project goes when the team agrees on the design before writing code.</div>
+    </div>
+  </section>
+</main>

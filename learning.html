@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning | Partha N Avatade</title>
+<meta name="description" content="Partha N Avatade, Web Technologies portfolio, KLE Technological University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800;125,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="shell bar-in">
+    <a class="who" href="index.html">Partha N Avatade</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <nav class="links" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="skills.html">Skills</a>
+      <a href="learning.html" class="on" aria-current="page">Learning</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="head">
+  <div class="shell">
+    <p class="kicker">Reflection</p>
+    <h1>Learning</h1>
+    <p class="intro">Looking back at the semester: what I could do before, what I can do now, and the lessons that made the difference.</p>
+    <div class="facts">
+      <div><b>Before</b><span>Static pages</span></div>
+      <div><b>After</b><span>A live full-stack app</span></div>
+      <div><b>Team</b><span>Built together</span></div>
+      <div><b>Next</b><span>Bigger projects</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="shell rows">
+  <section class="row">
+    <header><h2>Then and now</h2></header>
+    <div class="body">
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">Area</th><th scope="col">Start of semester</th><th scope="col">End of semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pages</th><td>Single HTML pages</td><td>A multi-screen React application</td></tr>
+            <tr><th scope="row">Layout</th><td>Fixed widths</td><td>Responsive layouts with Flexbox and Grid</td></tr>
+            <tr><th scope="row">Data</th><td>Hard-coded in the page</td><td>Loaded from an API and stored in PostgreSQL</td></tr>
+            <tr><th scope="row">Server</th><td>Not used</td><td>Node.js and Express REST APIs</td></tr>
+            <tr><th scope="row">Planning</th><td>Start coding straight away</td><td>Model with UML first</td></tr>
+            <tr><th scope="row">Quality</th><td>Check by clicking around</td><td>Designed and automated test cases</td></tr>
+            <tr><th scope="row">Sharing</th><td>Files on my laptop</td><td>Git, GitHub and a live deployment</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Lessons from the browser</h2></header>
+    <div class="body">
+      <ul class="dash">
+        <li>Good structure in HTML makes styling and accessibility much easier later.</li>
+        <li>Designing for the phone first keeps layouts simple.</li>
+        <li>Breaking a screen into components makes it easier to build and to fix.</li>
+        <li>Types in TypeScript save time by catching small mistakes early.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Lessons from the server</h2></header>
+    <div class="body">
+      <ul class="dash">
+        <li>Never trust input from the browser; validate it again on the server.</li>
+        <li>Clear status codes make the frontend's job much easier.</li>
+        <li>Important rules, such as daily limits, belong in the server and the database, not only in the interface.</li>
+        <li>Secrets like database keys go in environment variables, never in the code.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Lessons from teamwork</h2></header>
+    <div class="body">
+      <ul class="dash">
+        <li>Agreeing on diagrams first meant we were all building the same system.</li>
+        <li>Git let us work in parallel without overwriting each other's changes.</li>
+        <li>Talking early about problems saved more time than fixing them later.</li>
+        <li>A shared deadline is easier when everyone knows exactly what their part is.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>What I want to do next</h2></header>
+    <div class="body">
+      <ul class="dash">
+        <li>Use TypeScript across a whole project, frontend and backend.</li>
+        <li>Build a project of my own from idea to deployment.</li>
+        <li>Combine my video editing with web work, for example a site that showcases edits.</li>
+      </ul>
+      <div class="note"><b>The main takeaway</b>A web application is a set of layers that each have one job. Once I understood how they hand work to each other, building a full project stopped feeling overwhelming.</div>
+    </div>
+  </section>
+</main>
+<footer class="end">
+  <div class="shell">Partha N Avatade, 01FE25BCS334, Computer Science and Engineering, KLE Technological University, Hubballi</div>
+</footer>
+<script src="site.js?v=1"></script>
+</body>
+</html>

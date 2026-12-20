@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering | Partha N Avatade</title>
+<meta name="description" content="Partha N Avatade, Web Technologies portfolio, KLE Technological University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800;125,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="shell bar-in">
+    <a class="who" href="index.html">Partha N Avatade</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <nav class="links" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html" class="on" aria-current="page">Software Engineering</a>
+      <a href="skills.html">Skills</a>
+      <a href="learning.html">Learning</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="head">
+  <div class="shell">
+    <p class="kicker">Design and quality</p>
+    <h1>Software Engineering</h1>
+    <p class="intro">Before our team wrote the CampusCare code, we drew it. Six UML diagrams gave us a shared picture of who uses the system, what they do, how data is stored and how requests travel. This page explains each model and how we tested the result.</p>
+    <div class="facts">
+      <div><b>6</b><span>UML diagrams</span></div>
+      <div><b>3</b><span>Actors</span></div>
+      <div><b>9</b><span>Issue states</span></div>
+      <div><b>400+</b><span>Automated tests</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="shell rows">
+  <section class="row">
+    <header><h2>Why model first</h2></header>
+    <div class="body">
+      <p class="big">In a team, the hardest part is making sure everyone is building the same thing.</p>
+      <ul class="dash">
+        <li>Diagrams turn vague ideas into something concrete the whole team can point at.</li>
+        <li>Problems show up on paper, where they are cheap to fix, instead of in code.</li>
+        <li>Each person can build their part knowing how it connects to the rest.</li>
+        <li>The diagrams double as documentation for anyone who joins later.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>How we worked</h2><p>The stages we went through.</p></header>
+    <div class="body">
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">Stage</th><th scope="col">What we did</th><th scope="col">What it produced</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Requirements</th><td>Listed the users and what each must be able to do, plus rules like college-only sign-in and a daily report limit.</td><td>Requirement list</td></tr>
+            <tr><th scope="row">Modelling</th><td>Drew the system from six angles.</td><td>Six UML diagrams</td></tr>
+            <tr><th scope="row">Building</th><td>Wrote the database, the API and the React interface, following the models.</td><td>Working application</td></tr>
+            <tr><th scope="row">Testing</th><td>Designed test cases and automated them.</td><td>400+ tests</td></tr>
+            <tr><th scope="row">Release</th><td>Deployed the interface, the API and the database.</td><td>Live website</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Use case diagram</h2><p>Who does what.</p></header>
+    <div class="body">
+      <ul class="dash">
+        <li><b>Student:</b> signs in, browses the feed and their own issues, reports, upvotes, comments, flags, and confirms or reopens fixes.</li>
+        <li><b>Admin:</b> triages the priority queue, assigns departments, changes status, merges duplicates, removes posts, manages places and categories, and invites admins.</li>
+        <li><b>Public viewer:</b> only views the campus dashboard, without signing in.</li>
+        <li>An admin is also a student, so admins can do everything students can.</li>
+      </ul>
+      <figure class="d">
+        <a href="assets/diagrams/use-case-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/use-case-diagram.png" alt="Use case diagram with Student, Admin and Public Viewer." loading="lazy"></a>
+        <figcaption><b>Use case diagram</b><span>Click to enlarge</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Activity diagram</h2><p>The main workflow, with its decisions.</p></header>
+    <div class="body">
+      <p>It follows a report from sign-in to closure. The diamonds are the decision points:</p>
+      <ul class="dash">
+        <li><b>College email?</b> If not, sign-in is refused.</li>
+        <li><b>Duplicate already exists?</b> If yes, the student upvotes the existing issue instead.</li>
+        <li><b>Valid and within 5 per day?</b> If not, an error is shown and the student edits the report.</li>
+        <li><b>Reporter confirms the fix?</b> If not, the issue is reopened and goes back to the admin.</li>
+      </ul>
+      <figure class="d">
+        <a href="assets/diagrams/activity-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/activity-diagram.png" alt="Activity diagram of reporting and resolving an issue." loading="lazy" style="max-height:1000px;width:auto"></a>
+        <figcaption><b>Activity diagram</b><span>Click to enlarge</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Sequence diagram</h2><p>Messages in time order.</p></header>
+    <div class="body">
+      <p>This diagram shows the five participants involved in posting a report, and the order of the messages between them.</p>
+      <ol class="flow">
+        <li><div><b>Student to frontend</b>Fills in the form and picks a photo.</div></li>
+        <li><div><b>Frontend to storage</b>Uploads the compressed photo and gets back its path.</div></li>
+        <li><div><b>Frontend to API</b>Sends <code>POST /api/issues</code> with the token and photo path.</div></li>
+        <li><div><b>API to itself</b>Verifies the token and checks bans and limits.</div></li>
+        <li><div><b>API to database</b>Saves the issue and photo inside one transaction, re-checking the daily limit.</div></li>
+        <li><div><b>Back to the student</b>The API replies <code>201 Created</code> and the student sees the new issue code.</div></li>
+      </ol>
+      <figure class="d">
+        <a href="assets/diagrams/sequence-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/sequence-diagram.png" alt="Sequence diagram for reporting an issue." loading="lazy"></a>
+        <figcaption><b>Sequence diagram</b><span>Solid arrows are requests, dashed arrows are replies</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>State transition diagram</h2><p>The life of one issue.</p></header>
+    <div class="body">
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">From</th><th scope="col">Event</th><th scope="col">To</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">New report</th><td>valid</td><td>Open</td></tr>
+            <tr><th scope="row">New report</th><td>invalid or over 5 per day</td><td>Rejected (final)</td></tr>
+            <tr><th scope="row">Open</th><td>admin assigns a department</td><td>Assigned</td></tr>
+            <tr><th scope="row">Assigned</th><td>work starts</td><td>In progress</td></tr>
+            <tr><th scope="row">In progress</th><td>work done</td><td>Fixed</td></tr>
+            <tr><th scope="row">Fixed</th><td>reporter confirms</td><td>Closed (final)</td></tr>
+            <tr><th scope="row">Fixed</th><td>still broken</td><td>Reopened</td></tr>
+            <tr><th scope="row">Reopened</th><td>admin reassigns</td><td>Assigned</td></tr>
+            <tr><th scope="row">Open or later</th><td>spam or abuse</td><td>Removed (final), reporter gets a strike</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="d">
+        <a href="assets/diagrams/state-transition-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/state-transition-diagram.png" alt="State transition diagram of the issue lifecycle." loading="lazy"></a>
+        <figcaption><b>State transition diagram</b><span>Click to enlarge</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>ER diagram</h2><p>What is stored, and how it connects.</p></header>
+    <div class="body">
+      <ul class="dash">
+        <li><b>Entities</b> (rectangles): users, issues, categories, departments, buildings, spots, comments, issue photos and status changes.</li>
+        <li><b>Attributes</b> (ovals): for example an issue has an id, title, description and creation time.</li>
+        <li><b>Relationships</b> (diamonds) with cardinality: a user reports many issues (1 : N), a building contains many spots (1 : N), and many users upvote many issues (M : N).</li>
+        <li>An issue's current status is taken from its latest status change, so the full history is always kept.</li>
+      </ul>
+      <figure class="d">
+        <a href="assets/diagrams/er-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/er-diagram.png" alt="ER diagram in Chen notation." loading="lazy"></a>
+        <figcaption><b>ER diagram</b><span>Click to enlarge</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Block diagram</h2><p>The parts of the system.</p></header>
+    <div class="body">
+      <ul class="dash">
+        <li><b>Presentation:</b> the React and Vite app with its screens: feed, report, my issues, issue detail, admin queue and public dashboard.</li>
+        <li><b>Application:</b> the Express API with modules for auth, issues, votes and comments, moderation, the dashboard and notifications.</li>
+        <li><b>Data:</b> Supabase PostgreSQL, Supabase Auth and Supabase Storage for photos.</li>
+      </ul>
+      <figure class="d">
+        <a href="assets/diagrams/block-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/block-diagram.png" alt="Block diagram with presentation, application and data layers." loading="lazy"></a>
+        <figcaption><b>Block diagram</b><span>Click to enlarge</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>Testing</h2><p>Proving it works.</p></header>
+    <div class="body">
+      <div class="pairs">
+        <div>
+          <h3>Backend</h3>
+          <ul class="dash">
+            <li>160+ tests with Node's built-in test runner.</li>
+            <li>Run against an in-memory PostgreSQL, so real SQL rules are tested.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Frontend</h3>
+          <ul class="dash">
+            <li>240+ tests with Vitest and Testing Library.</li>
+            <li>Simulate real clicks and typing, and check what the user sees.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Techniques used</h3>
+      <ul class="dash">
+        <li><b>Test-driven development:</b> rules such as "you can't upvote your own report" were written as failing tests first.</li>
+        <li><b>Equivalence partitioning:</b> inputs are grouped into valid and invalid classes, and one value from each is tested.</li>
+        <li><b>Boundary value analysis:</b> values right at the limits are tested, where off-by-one bugs hide.</li>
+      </ul>
+      <h3>Some boundary cases</h3>
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">Rule</th><th scope="col">Accepted</th><th scope="col">Rejected</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Title length</th><td>3 and 120 characters</td><td>2 and 121 characters</td></tr>
+            <tr><th scope="row">Comment length</th><td>1 and 1000 characters</td><td>0 and 1001 characters</td></tr>
+            <tr><th scope="row">Reports per day</th><td>5th report</td><td>6th report (429)</td></tr>
+            <tr><th scope="row">Category severity</th><td>0 and 10</td><td>-1 and 11</td></tr>
+            <tr><th scope="row">Strikes</th><td>2 strikes, still active</td><td>3 strikes, banned</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="end">
+  <div class="shell">Partha N Avatade, 01FE25BCS334, Computer Science and Engineering, KLE Technological University, Hubballi</div>
+</footer>
+<script src="site.js?v=1"></script>
+</body>
+</html>

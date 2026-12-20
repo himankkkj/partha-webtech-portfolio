@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Technology | Partha N Avatade</title>
+<meta name="description" content="Partha N Avatade, Web Technologies portfolio, KLE Technological University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800;125,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="shell bar-in">
+    <a class="who" href="index.html">Partha N Avatade</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <nav class="links" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="web-technology.html" class="on" aria-current="page">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="skills.html">Skills</a>
+      <a href="learning.html">Learning</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="head">
+  <div class="shell">
+    <p class="kicker">Course topics</p>
+    <h1>Web Technology</h1>
+    <p class="intro">Every time you open a website, a browser, a server and a database work together in under a second. This page follows that journey, one layer at a time, and shows where each technology fits.</p>
+    <div class="facts">
+      <div><b>Client</b><span>HTML, CSS, JS, TS, React</span></div>
+      <div><b>Network</b><span>HTTP and REST</span></div>
+      <div><b>Server</b><span>Node.js and Express</span></div>
+      <div><b>Data</b><span>SQL and NoSQL</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="shell rows">
+  <section class="row">
+    <header><h2>The big picture</h2></header>
+    <div class="body">
+      <p class="big">A web application is a conversation between two computers: the one in your hand and one somewhere on the internet.</p>
+      <ul class="dash">
+        <li>The <b>client</b> is the browser. It shows the page and reacts to what you do.</li>
+        <li>The <b>server</b> holds the logic. It decides what you are allowed to see and change.</li>
+        <li>The <b>database</b> remembers everything, even when no one is using the app.</li>
+        <li><b>HTTP</b> is the language the client and server use to talk to each other.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>1. Building the page</h2><p>HTML and CSS</p></header>
+    <div class="body">
+      <div class="pairs">
+        <div>
+          <h3>HTML gives meaning</h3>
+          <ul class="dash">
+            <li>Marks up content as headings, text, lists, links, images, tables and forms.</li>
+            <li>Semantic tags like <code>nav</code>, <code>article</code> and <code>footer</code> describe what each part is.</li>
+            <li>Labels on form fields make pages usable with screen readers.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>CSS gives the look</h3>
+          <ul class="dash">
+            <li>Controls colour, type, spacing and borders.</li>
+            <li>Flexbox lines things up in a row or column; Grid handles two-dimensional layouts.</li>
+            <li>Media queries change the layout for phones, tablets and laptops.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tags"><span>Elements</span><span>Attributes</span><span>Forms</span><span>Box model</span><span>Selectors</span><span>Flexbox</span><span>Grid</span><span>Media queries</span></p>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>2. Making it react</h2><p>JavaScript and TypeScript</p></header>
+    <div class="body">
+      <h3>JavaScript</h3>
+      <ul class="dash">
+        <li>Responds to events such as clicks, typing and scrolling.</li>
+        <li>Changes the page by updating the DOM.</li>
+        <li>Checks form input before it is sent.</li>
+        <li>Requests data with <code>fetch</code> and waits for it with <code>async</code>/<code>await</code>.</li>
+      </ul>
+      <h3>TypeScript</h3>
+      <ul class="dash">
+        <li>JavaScript with types: you say what shape your data has.</li>
+        <li>The editor catches mistakes, such as a misspelt property, before the code runs.</li>
+        <li>Makes larger code bases easier to read and change.</li>
+      </ul>
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">Same idea</th><th scope="col">JavaScript</th><th scope="col">TypeScript</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A variable</th><td><code>let count = 0</code></td><td><code>let count: number = 0</code></td></tr>
+            <tr><th scope="row">A function</th><td><code>function add(a, b)</code></td><td><code>function add(a: number, b: number): number</code></td></tr>
+            <tr><th scope="row">Wrong type passed</th><td>Fails while running</td><td>Flagged while writing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>3. Thinking in components</h2><p>React</p></header>
+    <div class="body">
+      <ul class="dash">
+        <li>The screen is split into components, such as a header, an issue card or a form.</li>
+        <li>Each component is a function that returns what should be shown.</li>
+        <li><b>Props</b> pass data into a component; <b>state</b> is data the component owns and can change.</li>
+        <li>When state changes, React re-draws only what is needed.</li>
+        <li>Hooks such as <code>useState</code> and <code>useEffect</code> add state and side effects.</li>
+        <li>React Router switches between pages without reloading the site.</li>
+      </ul>
+      <p>In CampusCare, the feed is a list of issue-card components, and the report form is a component that keeps its own state as you type.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>4. Talking to the server</h2><p>HTTP and REST</p></header>
+    <div class="body">
+      <p>A REST API treats data as resources with addresses, and uses the HTTP method to say what to do with them.</p>
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">Method</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">GET</th><td>Read</td><td>Load the list of issues</td></tr>
+            <tr><th scope="row">POST</th><td>Create</td><td>Report a new issue</td></tr>
+            <tr><th scope="row">PATCH</th><td>Update part</td><td>Change an issue's status</td></tr>
+            <tr><th scope="row">DELETE</th><td>Remove</td><td>Delete a resource</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Status codes tell the client what happened</h3>
+      <div class="scroll">
+        <table class="t">
+          <tbody>
+            <tr><th scope="row">200 OK</th><td>The request worked.</td></tr>
+            <tr><th scope="row">201 Created</th><td>Something new was saved.</td></tr>
+            <tr><th scope="row">400 Bad Request</th><td>The input was invalid.</td></tr>
+            <tr><th scope="row">401 Unauthorized</th><td>You need to sign in.</td></tr>
+            <tr><th scope="row">403 Forbidden</th><td>Signed in, but not allowed.</td></tr>
+            <tr><th scope="row">429 Too Many Requests</th><td>Slow down; a limit was reached.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>5. Running the logic</h2><p>Node.js and Express</p></header>
+    <div class="body">
+      <div class="pairs">
+        <div>
+          <h3>Node.js</h3>
+          <ul class="dash">
+            <li>Runs JavaScript on the server.</li>
+            <li>Handles many requests at once without waiting on each one.</li>
+            <li>npm installs packages written by others.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Express</h3>
+          <ul class="dash">
+            <li>Maps each URL and method to a handler function.</li>
+            <li>Middleware runs before handlers, for logging, validation or sign-in checks.</li>
+            <li>Sends responses back as JSON.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Keeping it secure</h3>
+      <ul class="dash">
+        <li>After sign-in, the client holds a JSON Web Token (JWT).</li>
+        <li>Every request carries that token, and middleware checks it first.</li>
+        <li>Roles decide who can reach admin routes.</li>
+        <li>Input is validated on the server, because anything from the browser can be changed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>6. Remembering things</h2><p>Databases</p></header>
+    <div class="body">
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col"></th><th scope="col">SQL (PostgreSQL)</th><th scope="col">NoSQL (MongoDB)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Stores data as</th><td>Rows in tables</td><td>JSON-like documents</td></tr>
+            <tr><th scope="row">Structure</th><td>Fixed columns, defined first</td><td>Flexible, can vary per document</td></tr>
+            <tr><th scope="row">Links between data</th><td>Foreign keys and joins</td><td>Embedding or references</td></tr>
+            <tr><th scope="row">Good for</th><td>Connected data with strict rules</td><td>Changing or nested data</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>CampusCare uses PostgreSQL, because issues, users, places and status changes are all closely linked and must stay consistent.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>7. Shipping it</h2><p>Tools and hosting</p></header>
+    <div class="body">
+      <ul class="dash">
+        <li><b>Git</b> records every change, so the team can work in parallel and undo mistakes.</li>
+        <li><b>GitHub</b> keeps the shared copy of the code online.</li>
+        <li><b>Vite</b> runs a fast development server and bundles the app for production.</li>
+        <li><b>Hosting</b> puts the app on the internet: CampusCare's interface runs on Cloudflare Workers and its API on Render.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <header><h2>All of it in one click</h2></header>
+    <div class="body">
+      <p>What happens when a student taps "Me too" on an issue in CampusCare:</p>
+      <ol class="flow">
+        <li><div><b>Browser</b>React updates the button straight away so the app feels instant.</div></li>
+        <li><div><b>Request</b>A POST request goes to the API with the student's token.</div></li>
+        <li><div><b>Server</b>Express checks the token and makes sure students cannot vote on their own report.</div></li>
+        <li><div><b>Database</b>PostgreSQL records the vote; each student can vote only once per issue.</div></li>
+        <li><div><b>Response</b>The API returns the new count. If anything failed, the button quietly switches back.</div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="end">
+  <div class="shell">Partha N Avatade, 01FE25BCS334, Computer Science and Engineering, KLE Technological University, Hubballi</div>
+</footer>
+<script src="site.js?v=1"></script>
+</body>
+</html>
