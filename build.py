@@ -10,6 +10,7 @@ PAGES = [
     ("software-engineering.html", "Software Engineering"),
     ("skills.html", "Skills"),
     ("learning.html", "Learning"),
+    ("assignment.html", "Assignment"),
     ("contact.html", "Contact"),
 ]
 
@@ -23,7 +24,7 @@ SHELL = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800;125,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <header class="bar" id="bar">
@@ -39,7 +40,7 @@ SHELL = """<!DOCTYPE html>
 <footer class="end">
   <div class="shell">Partha N Avatade, 01FE25BCS334, Computer Science and Engineering, KLE Technological University, Hubballi</div>
 </footer>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
 """

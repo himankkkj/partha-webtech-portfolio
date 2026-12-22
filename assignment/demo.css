@@ -1,0 +1,36 @@
+/* Shared look for the Evaluation 2 and 4 demo apps: paper, ink and cobalt */
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.55 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; background: #f4f4f1; color: #17171c; }
+header { background: #fff; border-bottom: 2px solid #17171c; padding: 14px 24px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+header h1 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; margin-right: auto; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+nav a, nav button { color: #17171c; text-decoration: none; padding: 4px 0; background: none; border: 0; border-bottom: 2px solid transparent; font: inherit; font-weight: 500; cursor: pointer; }
+nav a.on, nav a:hover, nav button:hover { border-bottom-color: #2b47d9; color: #2b47d9; }
+main { max-width: 1000px; margin: 0 auto; padding: 26px 24px; }
+h2 { font-size: 1.4rem; font-weight: 800; margin: 0 0 16px; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; font-weight: 700; margin: 0 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+.card { background: #fff; border: 2px solid #17171c; padding: 20px; }
+label { display: block; font-size: .8rem; font-weight: 600; margin: 10px 0 4px; }
+input, select { width: 100%; padding: 8px 2px; border: 0; border-bottom: 2px solid #17171c; font: inherit; background: transparent; }
+input:focus, select:focus { outline: none; border-bottom-color: #2b47d9; }
+button.primary { margin-top: 16px; width: 100%; padding: 10px; background: #17171c; color: #fff; border: 0; font: 700 .95rem inherit; cursor: pointer; }
+button.primary:hover { background: #2b47d9; }
+button.small { padding: 6px 12px; border: 0; background: #2b47d9; color: #fff; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600; }
+button.small:disabled { background: #c9c9c2; cursor: not-allowed; }
+.msg { margin-top: 8px; font-size: .9rem; min-height: 1.3em; }
+.msg.ok { color: #2b47d9; } .msg.err { color: #c4320a; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-top: 2px solid #17171c; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #d9d9d2; }
+th { font-size: .78rem; font-weight: 700; color: #5a5a66; }
+.badge { font-size: .82rem; font-weight: 700; }
+.badge::before { content: "\25CF  "; }
+.badge.yes, .badge.on-time, .badge.booked { color: #1f7a45; }
+.badge.no, .badge.cancelled { color: #c4320a; }
+.badge.delayed { color: #b56b00; }
+.hidden { display: none !important; }
+.muted { color: #5a5a66; }
+.console-wrap { margin-top: 30px; }
+#console { background: #fff; color: #17171c; border: 2px solid #17171c; font: 12.5px/1.7 Consolas, monospace; padding: 10px 14px; height: 150px; overflow: auto; }
+#console .err { color: #c4320a; }
+#console .ok::before, #console .err::before { content: "$ "; color: #2b47d9; font-weight: 700; }

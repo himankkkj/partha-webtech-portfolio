@@ -125,3 +125,22 @@ figure.d figcaption span { color: var(--muted); }
 }
 code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.88em; background: var(--cobalt-lt); color: var(--cobalt-dk); padding: 1px 5px; border-radius: 4px; }
 .note code { background: rgba(255,255,255,.15); color: #fff; }
+/* assignment page */
+.body.wide { max-width: none; }
+.codebox { display: grid; grid-template-columns: 200px minmax(0, 1fr); border: 2px solid var(--ink); background: var(--white); }
+.files { display: flex; flex-direction: column; border-right: 2px solid var(--ink); background: var(--paper); }
+.files button { text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 11px 14px; font: 500 0.88rem Consolas, "Cascadia Mono", monospace; color: var(--muted); cursor: pointer; }
+.files button:hover { color: var(--ink); background: var(--white); }
+.files button[aria-selected="true"] { background: var(--cobalt); color: #fff; }
+.codebox pre { margin: 0; padding: 16px 20px; max-height: 500px; overflow: auto; }
+.codebox pre code { background: none; color: var(--ink); padding: 0; font-size: 0.84rem; line-height: 1.6; white-space: pre; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button.go { border: 0; cursor: pointer; }
+.stage { border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--cobalt); background: var(--white); }
+.stage[hidden] { display: none; }
+.stage iframe { display: block; width: 100%; height: 720px; border: 0; }
+@media (max-width: 720px) {
+  .codebox { grid-template-columns: minmax(0, 1fr); }
+  .files { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 2px solid var(--ink); }
+  .stage iframe { height: 620px; }
+}

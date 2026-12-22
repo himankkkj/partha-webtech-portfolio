@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailDesk</title>
+  <link rel="stylesheet" href="../demo.css">
+  <script src="../browser-express.js"></script>
+  <script src="browser-server.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>RailDesk</h1>
+    <nav id="userbar" class="hidden">
+      <span id="who" class="muted" style="padding:4px 0"></span>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Login and register -->
+    <section id="auth">
+      <p id="welcome" class="muted"></p>
+      <div class="grid">
+        <form class="card" id="loginForm">
+          <h3>Log in</h3>
+          <label>Username</label><input name="username" required autocomplete="off">
+          <label>Password</label><input name="password" type="password" required>
+          <button class="primary">Log in</button>
+          <p class="msg"></p>
+          <p class="muted" style="font-size:.85rem">Sample accounts: <b>raj</b> (staff), <b>sanjana</b> (passenger). Password for both: <b>password123</b></p>
+        </form>
+        <form class="card" id="registerForm">
+          <h3>Register</h3>
+          <label>Username</label><input name="username" required autocomplete="off">
+          <label>Password</label><input name="password" type="password" required>
+          <label>Role</label>
+          <select name="role"><option value="passenger">Passenger</option><option value="staff">Staff</option></select>
+          <button class="primary">Register</button>
+          <p class="msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Staff: update train status -->
+    <section id="staff" class="hidden">
+      <h2>Train operations</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Train</th><th>Route</th><th>Status</th><th>Change status</th></tr></thead>
+        <tbody id="staffTrains"></tbody>
+      </table>
+      <p class="msg" id="staffMsg"></p>
+    </section>
+
+    <!-- Passenger: view trains, book, my tickets -->
+    <section id="passenger" class="hidden">
+      <h2>Available trains</h2>
+      <table>
+        <thead><tr><th>Train</th><th>Route</th><th>Status</th><th>Departure date</th><th></th></tr></thead>
+        <tbody id="passengerTrains"></tbody>
+      </table>
+      <p class="msg" id="bookMsg"></p>
+      <h2 style="margin-top:22px">My tickets</h2>
+      <table>
+        <thead><tr><th>Ticket</th><th>Train</th><th>Route</th><th>Departure</th><th>Status</th></tr></thead>
+        <tbody id="myTickets"></tbody>
+      </table>
+    </section>
+
+    <div class="console-wrap">
+      <h3>Server console</h3>
+      <div id="console"></div>
+    </div>
+  </main>
+</body>
+</html>

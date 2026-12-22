@@ -1,0 +1,165 @@
+<section class="head">
+  <div class="shell">
+    <p class="kicker">Lab work</p>
+    <h1>Assignment</h1>
+    <p class="intro">Four lab evaluations from the Web Technologies course, from a single HTML form up to a full system with user roles. Pick a file to read its code, then press Run it to try the program on this page.</p>
+    <div class="facts">
+      <div><b>01</b><span>HTML, CSS, JS</span></div>
+      <div><b>02</b><span>Express and MySQL</span></div>
+      <div><b>03</b><span>React</span></div>
+      <div><b>04</b><span>Full system</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="shell rows">
+  <section class="row" id="e1">
+    <header><h2>Evaluation 1</h2><p>Event feedback form<br>Plain HTML, CSS and JavaScript</p></header>
+    <div class="body wide">
+      <p class="big">A two-step page: sign in first, then rate the event. Everything happens on one page; JavaScript decides which part is visible.</p>
+      <h3>What it covers</h3>
+      <ul class="dash">
+        <li>Sign-in rules: the name may only contain letters, and the password needs 5 to 10 characters.</li>
+        <li>A correct sign-in swaps the form for a home page listing the event schedule.</li>
+        <li>Feedback on food and internet is accepted only when both questions are answered, then a short summary appears.</li>
+      </ul>
+      <h3>Adjusted for the web</h3>
+      <ul class="dash">
+        <li>Error text is written into the page rather than shown with <code>alert()</code>, so it still works inside an embedded page.</li>
+        <li>The feedback check looks for a selected radio button in each group.</li>
+        <li>New styling: underlined inputs, a bordered card and a clear event list.</li>
+      </ul>
+      <h3>Code</h3>
+      <div class="codebox">
+        <div class="files" aria-label="Files">
+          <button type="button" aria-selected="true" data-src="assignment/eval1/index.html">index.html</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval1/sihFeedback.js">sihFeedback.js</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval1/sihFeedback.css">sihFeedback.css</button>
+        </div>
+        <pre><code>Loading...</code></pre>
+      </div>
+      <div class="actions">
+        <button type="button" class="go" data-run="assignment/eval1/index.html">Run it</button>
+        <a class="go ghost" href="assignment/eval1/index.html" target="_blank" rel="noopener">Open separately</a>
+      </div>
+      <div class="stage" hidden>
+        <iframe title="Evaluation 1 running"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="e2">
+    <header><h2>Evaluation 2</h2><p>Car rental back office<br>Express, MySQL and a JSON API</p></header>
+    <div class="body wide">
+      <p class="big">A small rental company keeps its staff and its cars in MySQL. An Express server offers routes to add, change, remove and list them, and the front end talks to those routes with JSON.</p>
+      <h3>What it covers</h3>
+      <ul class="dash">
+        <li><code>staff</code> and <code>vehicle</code> tables, joined by a foreign key on <code>staff_id</code>.</li>
+        <li>Adding a car is refused when the staff member it is assigned to does not exist.</li>
+        <li>Listing cars uses a JOIN so each car shows the name and role of the staff member in charge.</li>
+      </ul>
+      <h3>Adjusted for the web</h3>
+      <ul class="dash">
+        <li>Node.js and MySQL cannot run on a static host, so pressing Run starts the same routes inside the browser (<code>browser-server.js</code>), with in-memory tables. The log at the bottom of the app prints each request.</li>
+        <li>Update and delete say so when the vehicle ID does not exist.</li>
+        <li>Home, admin and listing screens are combined into one app with a menu.</li>
+      </ul>
+      <h3>Code</h3>
+      <div class="codebox">
+        <div class="files" aria-label="Files">
+          <button type="button" aria-selected="true" data-src="assignment/eval2/schema.sql">schema.sql</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval2/server.js">server.js</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval2/index.html">index.html</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval2/app.js">app.js</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval2/browser-server.js">browser-server.js</button>
+        </div>
+        <pre><code>Loading...</code></pre>
+      </div>
+      <div class="actions">
+        <button type="button" class="go" data-run="assignment/eval2/index.html">Run it</button>
+        <a class="go ghost" href="assignment/eval2/index.html" target="_blank" rel="noopener">Open separately</a>
+      </div>
+      <div class="stage" hidden>
+        <iframe title="Evaluation 2 running"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="e3">
+    <header><h2>Evaluation 3</h2><p>Event registration<br>React components and routing</p></header>
+    <div class="body wide">
+      <p class="big">A React app for signing up to events. After logging in, the user sees the list of events next to a sign-up form, and after submitting, a page confirming the registration.</p>
+      <h3>What it covers</h3>
+      <ul class="dash">
+        <li>State lives in <code>App</code> (<code>useState</code>) and reaches the pages through props.</li>
+        <li>React Router decides the screen: <code>/events</code> for the list and form, <code>/registration</code> for the confirmation.</li>
+        <li>The confirmation route sends the user back to <code>/events</code> if nothing has been submitted yet.</li>
+      </ul>
+      <h3>Adjusted for the web</h3>
+      <ul class="dash">
+        <li>The <code>EventPage</code> and <code>RegistrationPage</code> components were added, since <code>App</code> imports them.</li>
+        <li>Uses <code>HashRouter</code> and React 18's <code>createRoot</code>, so it works when hosted as static files.</li>
+        <li>Shows login errors on the page and fills in the email after logging in; includes a log out button.</li>
+      </ul>
+      <h3>Code</h3>
+      <div class="codebox">
+        <div class="files" aria-label="Files">
+          <button type="button" aria-selected="true" data-src="assignment/eval3/src/App.jsx">App.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/main.jsx">main.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/components/LoginForm.jsx">LoginForm.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/components/EventList.jsx">EventList.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/components/RegistrationForm.jsx">RegistrationForm.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/components/RegistrationDetails.jsx">RegistrationDetails.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/pages/EventPage.jsx">EventPage.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/pages/RegistrationPage.jsx">RegistrationPage.jsx</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval3/src/styles/styles.css">styles.css</button>
+        </div>
+        <pre><code>Loading...</code></pre>
+      </div>
+      <div class="actions">
+        <button type="button" class="go" data-run="assignment/eval3/app/index.html">Run it</button>
+        <a class="go ghost" href="assignment/eval3/app/index.html" target="_blank" rel="noopener">Open separately</a>
+      </div>
+      <div class="stage" hidden>
+        <iframe title="Evaluation 3 running"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="e4">
+    <header><h2>Evaluation 4</h2><p>Railway operations<br>Roles, bookings and joins</p></header>
+    <div class="body wide">
+      <p class="big">A railway system with two kinds of users. Staff keep train statuses up to date; passengers look up trains, book seats and check their tickets. On start-up the server builds its own database and sample data.</p>
+      <h3>What it covers</h3>
+      <ul class="dash">
+        <li>Three tables (<code>users</code>, <code>trains</code>, <code>tickets</code>), with ENUM columns for roles and statuses and foreign keys on tickets.</li>
+        <li>Register and log in for both roles; staff can change a train to on-time, delayed or cancelled.</li>
+        <li>Passengers list trains, book a ticket and see only their own tickets, through a JOIN filtered by user.</li>
+      </ul>
+      <h3>Adjusted for the web</h3>
+      <ul class="dash">
+        <li>The final <code>console.log</code> now has the backticks its template string needs.</li>
+        <li>A front end was added with one screen per role. Pressing Run starts the routes inside the browser, and the log prints each request.</li>
+        <li>Cancelled trains cannot be booked, and each ticket shows whether it is booked or cancelled.</li>
+      </ul>
+      <h3>Code</h3>
+      <div class="codebox">
+        <div class="files" aria-label="Files">
+          <button type="button" aria-selected="true" data-src="assignment/eval4/server.js">server.js</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval4/index.html">index.html</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval4/app.js">app.js</button>
+          <button type="button" aria-selected="false" data-src="assignment/eval4/browser-server.js">browser-server.js</button>
+        </div>
+        <pre><code>Loading...</code></pre>
+      </div>
+      <div class="actions">
+        <button type="button" class="go" data-run="assignment/eval4/index.html">Run it</button>
+        <a class="go ghost" href="assignment/eval4/index.html" target="_blank" rel="noopener">Open separately</a>
+      </div>
+      <div class="stage" hidden>
+        <iframe title="Evaluation 4 running"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>

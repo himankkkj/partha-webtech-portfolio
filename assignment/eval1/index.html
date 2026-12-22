@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="sihFeedback.css" type="text/css">
+    <script src="sihFeedback.js" defer></script>
+    <title>Event Feedback</title>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Login Form -->
+    <form id="login" onsubmit="return validate_login();" novalidate>
+        <h1 id="head">Login / Sign Up</h1>
+        <p class="hint">Username: letters only. Password: 5 to 10 characters.</p>
+        <div id="username" class="field">
+            <label for="uname">UserName</label>
+            <input type="text" id="uname" autocomplete="off">
+        </div>
+        <div id="password" class="field">
+            <label for="pass">Password</label>
+            <input type="password" id="pass">
+        </div>
+        <p id="login_msg" class="msg" role="alert"></p>
+        <input id="sub1" type="submit" value="Submit">
+    </form>
+
+    <!-- Home Page Content -->
+    <div id="homepage" style="display:none">
+        <h1>Home Page</h1>
+        <p id="welcome" class="ok"></p>
+        <h2>Events</h2>
+        <ul class="events">
+            <li>Open</li>
+            <li>Program</li>
+            <li>Close</li>
+        </ul>
+        <form id="feedback" onsubmit="return summary();">
+            <h2>Please give feedback</h2>
+            <fieldset>
+                <legend>Food</legend>
+                <label><input type="radio" name="food" id="fgood" value="good"> Good</label>
+                <label><input type="radio" name="food" id="fbad" value="bad"> Bad</label>
+            </fieldset>
+            <fieldset>
+                <legend>Internet</legend>
+                <label><input type="radio" name="int" id="igood" value="good"> Good</label>
+                <label><input type="radio" name="int" id="ibad" value="bad"> Bad</label>
+            </fieldset>
+            <p id="feedback_msg" class="msg" role="alert"></p>
+            <input type="submit" id="sub2" value="Submit">
+        </form>
+    </div>
+
+    <div id="feedback_summary" style="display:none">
+        <h1>Thank you for giving feedback</h1>
+        <p id="summary_text"></p>
+    </div>
+
+  </div>
+</body>
+</html>

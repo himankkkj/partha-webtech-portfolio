@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WheelHouse Rentals</title>
+  <link rel="stylesheet" href="../demo.css">
+  <script src="../browser-express.js"></script>
+  <script src="browser-server.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>WheelHouse Rentals</h1>
+    <nav>
+      <a href="#/" data-page="home">Home</a>
+      <a href="#/admin" data-page="admin">Admin</a>
+      <a href="#/display" data-page="display">Display cars</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- homepage.html -->
+    <section id="home">
+      <div class="card">
+        <h2>Welcome to WheelHouse</h2>
+        <p>Rent a car managed by our staff. Admins add staff and cars, change prices and remove cars; everyone can see the current fleet.</p>
+        <p class="muted" id="stats">Loading fleet...</p>
+      </div>
+    </section>
+
+    <!-- addCar.html -->
+    <section id="admin" class="hidden">
+      <h2>Admin</h2>
+      <div class="grid">
+        <form class="card" data-url="/addStaff">
+          <h3>Add staff</h3>
+          <label>Staff ID</label><input name="staff_id_2" type="number" min="1" required>
+          <label>Name</label><input name="staff_name" required>
+          <label>Role</label><input name="staff_role" required>
+          <button class="primary">Add staff</button>
+          <p class="msg"></p>
+        </form>
+        <form class="card" data-url="/addCar">
+          <h3>Add car</h3>
+          <label>Vehicle ID</label><input name="vehicle_id" type="number" min="1" required>
+          <label>Type</label><input name="vehicle_type" placeholder="SUV, Sedan..." required>
+          <label>Staff ID</label><input name="staff_id" type="number" min="1" required>
+          <label>Price per day (Rs)</label><input name="price" type="number" min="0" required>
+          <label>Available</label>
+          <select name="available"><option value="true">Yes</option><option value="false">No</option></select>
+          <button class="primary">Add car</button>
+          <p class="msg"></p>
+        </form>
+        <form class="card" data-url="/updatePrice">
+          <h3>Update price</h3>
+          <label>Vehicle ID</label><input name="vehicle_id_3" type="number" min="1" required>
+          <label>New price (Rs)</label><input name="myprice" type="number" min="0" required>
+          <button class="primary">Update price</button>
+          <p class="msg"></p>
+        </form>
+        <form class="card" data-url="/deleteVehicle">
+          <h3>Delete car</h3>
+          <label>Vehicle ID</label><input name="vehicle_id_2" type="number" min="1" required>
+          <button class="primary">Delete car</button>
+          <p class="msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- displayPage.html -->
+    <section id="display" class="hidden">
+      <h2>All cars</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Type</th><th>Price / day</th><th>Available</th><th>Staff</th><th>Role</th></tr></thead>
+        <tbody id="cars"></tbody>
+      </table>
+    </section>
+
+    <div class="console-wrap">
+      <h3>Server console</h3>
+      <div id="console"></div>
+    </div>
+  </main>
+</body>
+</html>
